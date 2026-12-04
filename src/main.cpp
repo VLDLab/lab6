@@ -1,4 +1,4 @@
-#ifdef _WIN32
+п»ї#ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
 #endif
@@ -14,36 +14,37 @@ int main() {
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
+
     PharmacyWarehouse warehouse;
 
     warehouse.add(std::make_unique<PrescriptionDrug>(
-        "RX-001", "Амоксицилін", "Фармацевт", "2027-05-31",
-        StorageLocation{ "Зона A", "12" }, "амоксицилін", "500 мг"));
+        "RX-001", "РђРјРѕРєСЃРёС†РёР»С–РЅ", "Р¤Р°СЂРјР°С†РµРІС‚", "2027-05-31",
+        StorageLocation{ "Р—РѕРЅР° A", "12" }, "Р°РјРѕРєСЃРёС†РёР»С–РЅ", "500 РјРі"));
 
     warehouse.add(std::make_unique<HygieneProduct>(
-        "H-001", "Антисептик", "МедЗасіб", "2026-12-31",
-        StorageLocation{ "Зона B", "4" }, "обробка шкіри", 100));
+        "H-001", "РђРЅС‚РёСЃРµРїС‚РёРє", "РњРµРґР—Р°СЃС–Р±", "2026-12-31",
+        StorageLocation{ "Р—РѕРЅР° B", "4" }, "РѕР±СЂРѕР±РєР° С€РєС–СЂРё", 100));
 
-    std::cout << "Товари на аптечному складі:\n";
+    std::cout << "РўРѕРІР°СЂРё РЅР° Р°РїС‚РµС‡РЅРѕРјСѓ СЃРєР»Р°РґС–:\n";
     warehouse.printAll();
 
-    std::cout << "\nКартки через спільну функцію:\n";
+    std::cout << "\nРљР°СЂС‚РєРё С‡РµСЂРµР· СЃРїС–Р»СЊРЅСѓ С„СѓРЅРєС†С–СЋ:\n";
     printCard(warehouse.at(0));
     printCard(warehouse.at(1));
 
-    std::cout << "\nПеревантаження describe:\n";
+    std::cout << "\nРџРµСЂРµРІР°РЅС‚Р°Р¶РµРЅРЅСЏ describe:\n";
     const PrescriptionDrug sample{
-        "RX-999", "Приклад", "Виробник", "2028-01-01",
-        StorageLocation{"Зона C", "3"}, "речовина", "20 мг" };
+        "RX-999", "РџСЂРёРєР»Р°Рґ", "Р’РёСЂРѕР±РЅРёРє", "2028-01-01",
+        StorageLocation{"Р—РѕРЅР° C", "3"}, "СЂРµС‡РѕРІРёРЅР°", "20 РјРі" };
 
     sample.describe();
     sample.describe(60);
 
-    std::cout << "\nПеревірка зрізання:\n";
+    std::cout << "\nРџРµСЂРµРІС–СЂРєР° Р·СЂС–Р·Р°РЅРЅСЏ:\n";
     byValue(warehouse.at(0));
     byReference(warehouse.at(0));
 
-    std::cout << "\nТоварів із терміном придатності до 2026-12-31: "
+    std::cout << "\nРўРѕРІР°СЂС–РІ С–Р· С‚РµСЂРјС–РЅРѕРј РїСЂРёРґР°С‚РЅРѕСЃС‚С– РґРѕ 2026-12-31: "
         << warehouse.expiringBy("2026-12-31").size() << '\n';
 
     return 0;

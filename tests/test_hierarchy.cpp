@@ -1,4 +1,4 @@
-#include "pharmacy.h"
+п»ї#include "pharmacy.h"
 
 #include <iostream>
 #include <memory>
@@ -40,97 +40,97 @@ int main() {
     try {
         PrescriptionDrug drug{
             "RX-1",
-            "Амоксицилін",
-            "Фармацевт",
+            "РђРјРѕРєСЃРёС†РёР»С–РЅ",
+            "Р¤Р°СЂРјР°С†РµРІС‚",
             "2027-05-31",
-            StorageLocation{"Зона A", "12"},
-            "амоксицилін",
-            "500 мг"
+            StorageLocation{"Р—РѕРЅР° A", "12"},
+            "Р°РјРѕРєСЃРёС†РёР»С–РЅ",
+            "500 РјРі"
         };
 
         HygieneProduct hygiene{
             "H-1",
-            "Антисептик",
-            "МедЗасіб",
+            "РђРЅС‚РёСЃРµРїС‚РёРє",
+            "РњРµРґР—Р°СЃС–Р±",
             "2026-12-31",
-            StorageLocation{"Зона B", "4"},
-            "обробка шкіри",
+            StorageLocation{"Р—РѕРЅР° B", "4"},
+            "РѕР±СЂРѕР±РєР° С€РєС–СЂРё",
             100
         };
 
         check(
-            kindThroughBase(drug) == "Рецептурний препарат",
-            "передавання похідного об'єкта через посилання на базу"
+            kindThroughBase(drug) == "Р РµС†РµРїС‚СѓСЂРЅРёР№ РїСЂРµРїР°СЂР°С‚",
+            "РїРµСЂРµРґР°РІР°РЅРЅСЏ РїРѕС…С–РґРЅРѕРіРѕ РѕР±'С”РєС‚Р° С‡РµСЂРµР· РїРѕСЃРёР»Р°РЅРЅСЏ РЅР° Р±Р°Р·Сѓ"
         );
 
         check(
             drug.code() == "RX-1"
-            && drug.name() == "Амоксицилін"
-            && drug.manufacturer() == "Фармацевт"
+            && drug.name() == "РђРјРѕРєСЃРёС†РёР»С–РЅ"
+            && drug.manufacturer() == "Р¤Р°СЂРјР°С†РµРІС‚"
             && drug.expiryDate() == "2027-05-31",
-            "геттери базового класу"
+            "РіРµС‚С‚РµСЂРё Р±Р°Р·РѕРІРѕРіРѕ РєР»Р°СЃСѓ"
         );
 
         check(
             drug.requiresPrescription()
             && !hygiene.requiresPrescription(),
-            "ознака рецептурного та безрецептурного товару"
+            "РѕР·РЅР°РєР° СЂРµС†РµРїС‚СѓСЂРЅРѕРіРѕ С‚Р° Р±РµР·СЂРµС†РµРїС‚СѓСЂРЅРѕРіРѕ С‚РѕРІР°СЂСѓ"
         );
 
         PharmacyWarehouse warehouse;
 
         warehouse.add(std::make_unique<PrescriptionDrug>(
             "RX-1",
-            "Амоксицилін",
-            "Фармацевт",
+            "РђРјРѕРєСЃРёС†РёР»С–РЅ",
+            "Р¤Р°СЂРјР°С†РµРІС‚",
             "2027-05-31",
-            StorageLocation{ "Зона A", "12" },
-            "амоксицилін",
-            "500 мг"
+            StorageLocation{ "Р—РѕРЅР° A", "12" },
+            "Р°РјРѕРєСЃРёС†РёР»С–РЅ",
+            "500 РјРі"
         ));
 
         warehouse.add(std::make_unique<HygieneProduct>(
             "H-1",
-            "Антисептик",
-            "МедЗасіб",
+            "РђРЅС‚РёСЃРµРїС‚РёРє",
+            "РњРµРґР—Р°СЃС–Р±",
             "2026-12-31",
-            StorageLocation{ "Зона B", "4" },
-            "обробка шкіри",
+            StorageLocation{ "Р—РѕРЅР° B", "4" },
+            "РѕР±СЂРѕР±РєР° С€РєС–СЂРё",
             100
         ));
 
         check(
             warehouse.size() == 2
-            && warehouse.at(0).kind() == "Рецептурний препарат"
+            && warehouse.at(0).kind() == "Р РµС†РµРїС‚СѓСЂРЅРёР№ РїСЂРµРїР°СЂР°С‚"
             && warehouse.at(1).kind()
-            == "Безрецептурний засіб гігієни",
-            "різні динамічні типи та порядок у колекції"
+            == "Р‘РµР·СЂРµС†РµРїС‚СѓСЂРЅРёР№ Р·Р°СЃС–Р± РіС–РіС–С”РЅРё",
+            "СЂС–Р·РЅС– РґРёРЅР°РјС–С‡РЅС– С‚РёРїРё С‚Р° РїРѕСЂСЏРґРѕРє Сѓ РєРѕР»РµРєС†С–С—"
         );
 
         const auto expiringItems = warehouse.expiringBy("2027-12-31");
 
         check(
             expiringItems.size() == 2
-            && expiringItems[0]->kind() == "Рецептурний препарат"
+            && expiringItems[0]->kind() == "Р РµС†РµРїС‚СѓСЂРЅРёР№ РїСЂРµРїР°СЂР°С‚"
             && expiringItems[1]->kind()
-            == "Безрецептурний засіб гігієни",
-            "вибірка за терміном придатності для обох типів"
+            == "Р‘РµР·СЂРµС†РµРїС‚СѓСЂРЅРёР№ Р·Р°СЃС–Р± РіС–РіС–С”РЅРё",
+            "РІРёР±С–СЂРєР° Р·Р° С‚РµСЂРјС–РЅРѕРј РїСЂРёРґР°С‚РЅРѕСЃС‚С– РґР»СЏ РѕР±РѕС… С‚РёРїС–РІ"
         );
 
         const auto regularDescription = describeToString(drug);
 
         check(
-            regularDescription.find("Рецептурний препарат")
+            regularDescription.find("Р РµС†РµРїС‚СѓСЂРЅРёР№ РїСЂРµРїР°СЂР°С‚")
             != std::string::npos,
-            "звичайне перевантаження describe()"
+            "Р·РІРёС‡Р°Р№РЅРµ РїРµСЂРµРІР°РЅС‚Р°Р¶РµРЅРЅСЏ describe()"
         );
 
         const auto wideDescription = describeToString(drug, true);
 
         check(
-            wideDescription.find("Картка шириною 60")
+            wideDescription.find("РљР°СЂС‚РєР° С€РёСЂРёРЅРѕСЋ 60")
             != std::string::npos,
-            "перевантаження describe(int) доступне через using"
+            "РїРµСЂРµРІР°РЅС‚Р°Р¶РµРЅРЅСЏ describe(int) РґРѕСЃС‚СѓРїРЅРµ С‡РµСЂРµР· using"
         );
 
         const int drugsBeforeSingleDelete =
@@ -139,12 +139,12 @@ int main() {
         std::unique_ptr<StockItem> owned =
             std::make_unique<PrescriptionDrug>(
                 "RX-2",
-                "Тестовий препарат",
-                "Виробник",
+                "РўРµСЃС‚РѕРІРёР№ РїСЂРµРїР°СЂР°С‚",
+                "Р’РёСЂРѕР±РЅРёРє",
                 "2028-01-01",
-                StorageLocation{ "Зона C", "1" },
-                "речовина",
-                "10 мг"
+                StorageLocation{ "Р—РѕРЅР° C", "1" },
+                "СЂРµС‡РѕРІРёРЅР°",
+                "10 РјРі"
             );
 
         owned.reset();
@@ -152,7 +152,7 @@ int main() {
         check(
             PrescriptionDrug::destroyedCount
             == drugsBeforeSingleDelete + 1,
-            "віртуальний деструктор при видаленні через базу"
+            "РІС–СЂС‚СѓР°Р»СЊРЅРёР№ РґРµСЃС‚СЂСѓРєС‚РѕСЂ РїСЂРё РІРёРґР°Р»РµРЅРЅС– С‡РµСЂРµР· Р±Р°Р·Сѓ"
         );
 
         const int drugsBeforeCatalogDelete =
@@ -165,21 +165,21 @@ int main() {
 
             temporaryWarehouse.add(std::make_unique<PrescriptionDrug>(
                 "RX-3",
-                "Препарат для тесту каталогу",
-                "Виробник",
+                "РџСЂРµРїР°СЂР°С‚ РґР»СЏ С‚РµСЃС‚Сѓ РєР°С‚Р°Р»РѕРіСѓ",
+                "Р’РёСЂРѕР±РЅРёРє",
                 "2028-02-01",
-                StorageLocation{ "Зона D", "1" },
-                "речовина",
-                "20 мг"
+                StorageLocation{ "Р—РѕРЅР° D", "1" },
+                "СЂРµС‡РѕРІРёРЅР°",
+                "20 РјРі"
             ));
 
             temporaryWarehouse.add(std::make_unique<HygieneProduct>(
                 "H-2",
-                "Засіб для тесту каталогу",
-                "Виробник",
+                "Р—Р°СЃС–Р± РґР»СЏ С‚РµСЃС‚Сѓ РєР°С‚Р°Р»РѕРіСѓ",
+                "Р’РёСЂРѕР±РЅРёРє",
                 "2028-02-01",
-                StorageLocation{ "Зона D", "2" },
-                "гігієна",
+                StorageLocation{ "Р—РѕРЅР° D", "2" },
+                "РіС–РіС–С”РЅР°",
                 50
             ));
         }
@@ -189,13 +189,13 @@ int main() {
             == drugsBeforeCatalogDelete + 1
             && HygieneProduct::destroyedCount
             == hygieneBeforeCatalogDelete + 1,
-            "знищення каталогу звільняє всі товари"
+            "Р·РЅРёС‰РµРЅРЅСЏ РєР°С‚Р°Р»РѕРіСѓ Р·РІС–Р»СЊРЅСЏС” РІСЃС– С‚РѕРІР°СЂРё"
         );
 
         check(
-            drug.location().zone() == "Зона A"
+            drug.location().zone() == "Р—РѕРЅР° A"
             && drug.location().shelf() == "12",
-            "композиція з місцем зберігання"
+            "РєРѕРјРїРѕР·РёС†С–СЏ Р· РјС–СЃС†РµРј Р·Р±РµСЂС–РіР°РЅРЅСЏ"
         );
 
         bool nullRejected = false;
@@ -207,9 +207,9 @@ int main() {
             nullRejected = true;
         }
 
-        check(nullRejected, "відхилення порожнього вказівника");
+        check(nullRejected, "РІС–РґС…РёР»РµРЅРЅСЏ РїРѕСЂРѕР¶РЅСЊРѕРіРѕ РІРєР°Р·С–РІРЅРёРєР°");
 
-        std::cout << "Успішно пройдено перевірок: "
+        std::cout << "РЈСЃРїС–С€РЅРѕ РїСЂРѕР№РґРµРЅРѕ РїРµСЂРµРІС–СЂРѕРє: "
             << checksPassed << '\n';
 
         return 0;

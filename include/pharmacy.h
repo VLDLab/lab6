@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 
 #include <cstddef>
 #include <iostream>
@@ -24,7 +24,7 @@ public:
     }
 
     std::string toString() const {
-        return zone_ + ", полиця " + shelf_;
+        return zone_ + ", РїРѕР»РёС†СЏ " + shelf_;
     }
 
 private:
@@ -69,7 +69,7 @@ public:
     }
 
     virtual std::string kind() const {
-        return "Товарна позиція";
+        return "РўРѕРІР°СЂРЅР° РїРѕР·РёС†С–СЏ";
     }
 
     virtual std::string details() const {
@@ -83,10 +83,10 @@ public:
     virtual void describe() const {
         std::cout << kind()
             << ": " << name_
-            << ", код " << code_
-            << ", виробник: " << manufacturer_
-            << ", придатний до: " << expiryDate_
-            << ", місце: " << location_.toString();
+            << ", РєРѕРґ " << code_
+            << ", РІРёСЂРѕР±РЅРёРє: " << manufacturer_
+            << ", РїСЂРёРґР°С‚РЅРёР№ РґРѕ: " << expiryDate_
+            << ", РјС–СЃС†Рµ: " << location_.toString();
 
         const std::string extra = details();
         if (!extra.empty()) {
@@ -97,7 +97,7 @@ public:
     }
 
     void describe(int width) const {
-        std::cout << "Картка шириною " << width << ": ";
+        std::cout << "РљР°СЂС‚РєР° С€РёСЂРёРЅРѕСЋ " << width << ": ";
         describe();
     }
 
@@ -137,12 +137,12 @@ public:
     using StockItem::describe;
 
     std::string kind() const override {
-        return "Рецептурний препарат";
+        return "Р РµС†РµРїС‚СѓСЂРЅРёР№ РїСЂРµРїР°СЂР°С‚";
     }
 
     std::string details() const override {
-        return "діюча речовина: " + activeSubstance_
-            + ", дозування: " + dosage_;
+        return "РґС–СЋС‡Р° СЂРµС‡РѕРІРёРЅР°: " + activeSubstance_
+            + ", РґРѕР·СѓРІР°РЅРЅСЏ: " + dosage_;
     }
 
     bool requiresPrescription() const noexcept override {
@@ -182,12 +182,12 @@ public:
     using StockItem::describe;
 
     std::string kind() const override {
-        return "Безрецептурний засіб гігієни";
+        return "Р‘РµР·СЂРµС†РµРїС‚СѓСЂРЅРёР№ Р·Р°СЃС–Р± РіС–РіС–С”РЅРё";
     }
 
     std::string details() const override {
-        return "призначення: " + purpose_
-            + ", об'єм: " + std::to_string(volumeMl_) + " мл";
+        return "РїСЂРёР·РЅР°С‡РµРЅРЅСЏ: " + purpose_
+            + ", РѕР±'С”Рј: " + std::to_string(volumeMl_) + " РјР»";
     }
 
     inline static int destroyedCount = 0;
@@ -202,13 +202,13 @@ inline void printCard(const StockItem& item) {
 }
 
 inline void byValue(StockItem item) {
-    std::cout << "Після зрізання: "
+    std::cout << "РџС–СЃР»СЏ Р·СЂС–Р·Р°РЅРЅСЏ: "
         << item.kind() << ", "
         << item.name() << '\n';
 }
 
 inline void byReference(const StockItem& item) {
-    std::cout << "Через посилання на базу: "
+    std::cout << "Р§РµСЂРµР· РїРѕСЃРёР»Р°РЅРЅСЏ РЅР° Р±Р°Р·Сѓ: "
         << item.kind() << ", "
         << item.name() << '\n';
 }
@@ -218,7 +218,7 @@ public:
     void add(std::unique_ptr<StockItem> item) {
         if (!item) {
             throw std::invalid_argument(
-                "Не можна додати порожній товар"
+                "РќРµ РјРѕР¶РЅР° РґРѕРґР°С‚Рё РїРѕСЂРѕР¶РЅС–Р№ С‚РѕРІР°СЂ"
             );
         }
 
@@ -232,7 +232,7 @@ public:
     const StockItem& at(std::size_t index) const {
         if (index >= items_.size()) {
             throw std::out_of_range(
-                "Індекс поза межами складу"
+                "Р†РЅРґРµРєСЃ РїРѕР·Р° РјРµР¶Р°РјРё СЃРєР»Р°РґСѓ"
             );
         }
 

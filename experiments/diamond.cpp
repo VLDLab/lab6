@@ -1,3 +1,7 @@
+ï»¿#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include <iostream>
 #include <string>
 #include <utility>
@@ -15,14 +19,14 @@ struct StockItem {
 
 struct PrescriptionInfo : virtual StockItem {
     PrescriptionInfo()
-        : StockItem{ "ç PrescriptionInfo" } {
+        : StockItem{ "Ð· PrescriptionInfo" } {
         std::cout << "PrescriptionInfo ctor\n";
     }
 };
 
 struct ColdStorageInfo : virtual StockItem {
     ColdStorageInfo()
-        : StockItem{ "ç ColdStorageInfo" } {
+        : StockItem{ "Ð· ColdStorageInfo" } {
         std::cout << "ColdStorageInfo ctor\n";
     }
 };
@@ -35,9 +39,14 @@ struct ColdPrescription final : PrescriptionInfo, ColdStorageInfo {
 };
 
 int main() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
+
+
     ColdPrescription item;
 
     StockItem* base = &item;
-    std::cout << "Ñï³ëüíèé êîä òîâàðó: " << base->code << '\n';
+    std::cout << "Ð¡Ð¿Ñ–Ð»ÑŒÐ½Ð¸Ð¹ ÐºÐ¾Ð´ Ñ‚Ð¾Ð²Ð°Ñ€Ñƒ: " << base->code << '\n';
 
 }
