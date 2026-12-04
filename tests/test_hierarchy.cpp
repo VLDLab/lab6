@@ -16,12 +16,10 @@ namespace {
         ++checksPassed;
     }
 
-    // Функція приймає посилання на базу.
     std::string kindThroughBase(const StockItem& item) {
         return item.kind();
     }
 
-    // Перехоплює текст, який друкує describe().
     std::string describeToString(const StockItem& item, bool wide = false) {
         std::ostringstream buffer;
         auto* oldBuffer = std::cout.rdbuf(buffer.rdbuf());
@@ -60,13 +58,11 @@ int main() {
             100
         };
 
-        // 1. Похідний об'єкт приймається функцією з параметром-базою.
         check(
             kindThroughBase(drug) == "Рецептурний препарат",
             "передавання похідного об'єкта через посилання на базу"
         );
 
-        // 2. Геттери бази повертають значення з конструктора похідного класу.
         check(
             drug.code() == "RX-1"
             && drug.name() == "Амоксицилін"
@@ -75,7 +71,6 @@ int main() {
             "геттери базового класу"
         );
 
-        // 3. Похідні класи мають різну поведінку щодо рецепта.
         check(
             drug.requiresPrescription()
             && !hygiene.requiresPrescription(),
@@ -104,7 +99,6 @@ int main() {
             100
         ));
 
-        // 4. Колекція зберігає різні типи у порядку додавання.
         check(
             warehouse.size() == 2
             && warehouse.at(0).kind() == "Рецептурний препарат"
@@ -113,7 +107,6 @@ int main() {
             "різні динамічні типи та порядок у колекції"
         );
 
-        // 5. Вибірка за терміном придатності знаходить обидва типи.
         const auto expiringItems = warehouse.expiringBy("2027-12-31");
 
         check(
@@ -124,7 +117,6 @@ int main() {
             "вибірка за терміном придатності для обох типів"
         );
 
-        // 6. Перевіряємо звичайне перевантаження describe().
         const auto regularDescription = describeToString(drug);
 
         check(
@@ -133,7 +125,6 @@ int main() {
             "звичайне перевантаження describe()"
         );
 
-        // 7. Перевіряємо перевантаження describe(int).
         const auto wideDescription = describeToString(drug, true);
 
         check(
@@ -142,8 +133,6 @@ int main() {
             "перевантаження describe(int) доступне через using"
         );
 
-        // 8. Віртуальний деструктор викликає деструктор похідного класу
-        // при видаленні об'єкта через вказівник на базу.
         const int drugsBeforeSingleDelete =
             PrescriptionDrug::destroyedCount;
 
@@ -166,7 +155,6 @@ int main() {
             "віртуальний деструктор при видаленні через базу"
         );
 
-        // 9. Знищення каталогу має знищити всі товари, які він зберігає.
         const int drugsBeforeCatalogDelete =
             PrescriptionDrug::destroyedCount;
         const int hygieneBeforeCatalogDelete =
@@ -204,14 +192,12 @@ int main() {
             "знищення каталогу звільняє всі товари"
         );
 
-        // 10. Товарна позиція містить місце зберігання через композицію.
         check(
             drug.location().zone() == "Зона A"
             && drug.location().shelf() == "12",
             "композиція з місцем зберігання"
         );
 
-        // 11. Колекція відхиляє порожній unique_ptr.
         bool nullRejected = false;
 
         try {

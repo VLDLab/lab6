@@ -11,13 +11,13 @@ target_include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-add_executable(pharmacy_lab src/main.cpp)
+add_executable(pharmacy_lab src/main.cpp "include/pharmacy.h")
 target_link_libraries(pharmacy_lab PRIVATE pharmacy)
 
-add_executable(test_hierarchy tests/test_hierarchy.cpp)
+add_executable(test_hierarchy tests/test_hierarchy.cpp "include/pharmacy.h")
 target_link_libraries(test_hierarchy PRIVATE pharmacy)
 
-add_executable(diamond_experiment experiments/diamond.cpp)
+add_executable(diamond_experiment experiments/diamond.cpp "include/pharmacy.h")
 
 if(MSVC)
     target_compile_options(pharmacy_lab PRIVATE /W4 /utf-8)
